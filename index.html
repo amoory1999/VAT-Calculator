@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>حاسبة ضريبة القيمة المضافة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+        h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button.calculate {
+            background: #007bff;
+            color: white;
+            margin-bottom: 8px;
+        }
+        button.clear {
+            background: #e0e0e0;
+        }
+        .result {
+            margin-top: 15px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .result p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>حاسبة ضريبة القيمة المضافة 15%</h1>
+
+    <label for="amount">المبلغ قبل الضريبة (SAR)</label>
+    <input type="number" id="amount" placeholder="مثال: 100" step="0.01">
+
+    <button class="calculate" onclick="calculateVAT()">احسب الضريبة</button>
+    <button class="clear" onclick="clearFields()">مسح</button>
+
+    <div class="result" id="resultBox" style="display:none;">
+        <p id="vatAmount"></p>
+        <p id="totalAmount"></p>
+    </div>
+</div>
+
+<script>
+    function calculateVAT() {
+        var amountInput = document.getElementById("amount");
+        var amount = parseFloat(amountInput.value);
+
+        if (isNaN(amount) || amount <= 0) {
+            alert("رجاءً أدخل مبلغ صحيح أكبر من صفر.");
+            return;
+        }
+
+        var vatRate = 0.15; // 15%
+        var vat = amount * vatRate;
+        var total = amount + vat;
+
+        document.getElementById("vatAmount").textContent =
+            "قيمة الضريبة (15%): " + vat.toFixed(2) + " SAR";
+
+        document.getElementById("totalAmount").textContent =
+            "الإجمالي بعد الضريبة: " + total.toFixed(2) + " SAR";
+
+        document.getElementById("resultBox").style.display = "block";
+    }
+
+    function clearFields() {
+        document.getElementById("amount").value = "";
+        document.getElementById("resultBox").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
